@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f6f8fb;
+  --panel: #ffffff;
+  --line: #dde4ee;
+  --ink: #16213e;
+  --muted: #5f6b83;
+  --accent: #0d9488;
+  --accent-dark: #0f766e;
+  --highlight: #f59e0b;
+  --radius: 16px;
+  --shadow: 0 16px 40px rgba(22, 33, 62, 0.08);
+  --font-heading: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --font-body: 'Nunito Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --body-bg-a: rgba(245, 158, 11, 0.15);
+  --body-bg-b: rgba(13, 148, 136, 0.15);
+  --body-bg-start: #f8fbff;
+  --body-bg-end: #f0f4fb;
+
+  font-family: var(--font-body);
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--ink);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Dark theme ─────────────────────────────────────────── */
+[data-theme='dark'] {
+  --bg: #0f1117;
+  --panel: #1a1d27;
+  --line: #2a2e3d;
+  --ink: #e8eaf0;
+  --muted: #8892a4;
+  --accent: #2dd4bf;
+  --accent-dark: #14b8a6;
+  --highlight: #fbbf24;
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  --body-bg-a: rgba(251, 191, 36, 0.06);
+  --body-bg-b: rgba(45, 212, 191, 0.08);
+  --body-bg-start: #0f1117;
+  --body-bg-end: #13161e;
+}
+
+/* Respect OS preference when no manual choice has been saved */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #0f1117;
+    --panel: #1a1d27;
+    --line: #2a2e3d;
+    --ink: #e8eaf0;
+    --muted: #8892a4;
+    --accent: #2dd4bf;
+    --accent-dark: #14b8a6;
+    --highlight: #fbbf24;
+    --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    --body-bg-a: rgba(251, 191, 36, 0.06);
+    --body-bg-b: rgba(45, 212, 191, 0.08);
+    --body-bg-start: #0f1117;
+    --body-bg-end: #13161e;
+  }
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 16px;
+  scroll-behavior: smooth !important;
+  overflow-x: hidden;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, var(--body-bg-a), transparent 32rem),
+    radial-gradient(circle at bottom right, var(--body-bg-b), transparent 34rem),
+    linear-gradient(135deg, var(--body-bg-start), var(--body-bg-end));
+}
+
+* {
+  line-height: normal !important;
+}
+
+/* Input styles */
+.inputContainer {
+  display: flex;
+  gap: 5px;
+  flex-direction: column;
+  position: relative;
+}
+
+.inputContainer>label {
+  font-size: 1.02038125rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.formContainer>h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 59.87px;
+  /* margin-bottom: 9px; */
+}
+
+.inputContainer>* input,
+textarea {
+  padding-block: 16px;
+  padding-inline: 12px;
+  font-size: 1.02038125rem;
+  font-family: 'Poppins', sans-serif;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  width: 100%;
+  color: var(--ink)
+}
+
+.inputContainer>* input:focus,
+textarea:focus {
+  border: 1px solid var(--accent-dark) !important;
+  outline: 1px solid var(--accent-dark) !important;
+}
+
+.inputContainer>* input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.inputError {
+  border: 1px solid #F13637 !important;
+}
+
+.error {
+  color: #F13637;
+  font-size: 0.75rem;
+}
+
+.errorText {
+  color: #F13637;
+}
+
+.line-clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scroll-bar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scroll-bar {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}

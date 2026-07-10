@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .savanna-gradient {
+    background: linear-gradient(135deg, #1A56DB 0%, #16A34A 100%);
+  }
+}

@@ -1,0 +1,162 @@
+// Variables matching HomeStoryValues
+$primary-gold: var(--highlight);
+$primary-orange: var(--accent);
+$text-dark: var(--ink);
+$text-gray: var(--muted);
+$serif-font: var(--font-heading);
+$sans-font: var(--font-body);
+
+.home-service-times {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 110px 20px;
+  text-align: center;
+  font-family: $sans-font;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--highlight) 12%, transparent) 0%, transparent 44%),
+    linear-gradient(180deg, var(--bg) 0%, var(--panel) 100%);
+
+  .hst-header {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 60px;
+
+    .hst-label {
+      color: $primary-gold;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 2px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .hst-title {
+      font-family: $serif-font;
+      font-size: 48px;
+      color: $text-dark;
+      margin: 0 0 15px 0;
+    }
+
+    .hst-subtitle {
+      color: $text-gray;
+      font-size: 16px;
+    }
+  }
+
+  .hst-container {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 50px;
+
+    .hst-card {
+      background: var(--panel);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+      flex: 1;
+      min-width: 320px;
+      max-width: 550px;
+      border: 1px solid var(--line);
+
+      .hst-card-header {
+        background-color: $primary-orange;
+        color: white;
+        padding: 25px;
+        text-align: left;
+
+        h3 {
+          margin: 0;
+          font-family: $serif-font;
+          font-size: 24px;
+          font-weight: 400;
+        }
+      }
+
+      .hst-card-content {
+        padding: 20px 30px;
+        text-align: left;
+
+        .hst-service-row {
+          display: flex;
+          padding: 25px 0;
+          border-bottom: 1px solid var(--line);
+
+          &:last-child {
+            border-bottom: none;
+          }
+
+          .hst-time {
+            min-width: 100px;
+            color: $primary-orange;
+            font-weight: 700;
+            font-size: 14px;
+          }
+
+          .hst-details {
+            padding-left: 20px;
+            border-left: 2px solid var(--line);
+
+            h4 {
+              margin: 0 0 5px 0;
+              font-size: 16px;
+              font-weight: 700;
+              color: $text-dark;
+            }
+
+            p {
+              margin: 0;
+              font-size: 13px;
+              color: $text-gray;
+              line-height: 1.5;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .hst-badges {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+
+    .hst-badge-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border: 1px solid var(--line);
+      border-radius: 50px;
+      background: var(--panel);
+      transition: all 0.2s ease;
+
+      .hst-badge-icon {
+        color: $primary-gold;
+        display: flex;
+      }
+
+      .hst-badge-text {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      &:hover {
+        background: var(--bg);
+        border-color: $primary-gold;
+      }
+    }
+  }
+}

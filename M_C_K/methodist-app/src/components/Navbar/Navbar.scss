@@ -1,0 +1,344 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  z-index: 999;
+  width: 100%;
+  background: color-mix(in srgb, var(--panel) 90%, transparent);
+  backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
+  border-bottom: 1px solid transparent;
+
+  &.is-scrolled {
+    background: color-mix(in srgb, var(--panel) 98%, transparent);
+    border-color: var(--line);
+    box-shadow: var(--shadow);
+  }
+
+  &__wrap {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  &__panel {
+    height: 86px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  /* ================= BRAND ================= */
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    text-decoration: none;
+    min-width: max-content;
+  }
+
+  &__brand-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__logo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__brand-name {
+    display: block;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  &__brand-subtitle {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 0.15rem;
+  }
+
+  /* ================= NAV LINKS ================= */
+
+  &__links {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    gap: 2rem;
+  }
+
+  &__links-list {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+
+  &__link {
+    position: relative;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.94rem;
+    font-weight: 500;
+    padding: 0.7rem 0.95rem;
+    border-radius: 999px;
+    transition: all 0.25s ease;
+
+    &:hover {
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    &.is-active {
+      background: var(--ink);
+      color: var(--panel);
+    }
+  }
+
+  /* ================= VISIT BUTTON ================= */
+
+  &__visit,
+  &__mobile-visit {
+    text-decoration: none;
+    background: var(--accent);
+    color: white;
+    padding: 0.85rem 1.2rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: all 0.25s ease;
+
+    &:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+  }
+
+  /* ================= ACTIONS ================= */
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  /* ================= PROFILE ================= */
+
+  &__profile-wrap {
+    position: relative;
+  }
+
+  &__profile {
+    width: 46px;
+    height: 46px;
+    border: none;
+    outline: none;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--ink);
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.25s ease;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+
+  &__profile-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__profile-fallback {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+  }
+
+  &__profile-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.8rem);
+    width: 260px;
+    background: var(--panel);
+    border-radius: 20px;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    animation: fadeIn 0.25s ease;
+  }
+
+  &__profile-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+
+    strong {
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    span {
+      font-size: 0.85rem;
+      color: var(--muted);
+      word-break: break-word;
+    }
+  }
+
+  &__logout {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    background: var(--highlight);
+    color: white;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: 0.25s ease;
+
+    &:hover {
+      background: color-mix(in srgb, var(--highlight) 82%, var(--ink));
+    }
+  }
+
+  /* ================= MOBILE ================= */
+
+  &__mobile-wrap {
+    display: none;
+    position: relative;
+  }
+
+  &__toggle {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    border: none;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+
+    img {
+      width: 22px;
+      height: 22px;
+    }
+  }
+
+  &__mobile {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 1rem);
+    width: 300px;
+    z-index: 999;
+  }
+
+  &__mobile-panel {
+    background: var(--panel);
+    border-radius: 24px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    animation: fadeIn 0.25s ease;
+  }
+
+  &__mobile-link {
+    text-decoration: none;
+    color: var(--muted);
+    padding: 0.95rem 1rem;
+    border-radius: 14px;
+    font-weight: 500;
+    transition: all 0.25s ease;
+
+    &:hover {
+      background: var(--bg);
+    }
+
+    &.is-active {
+      background: var(--ink);
+      color: white;
+    }
+  }
+
+  &__mobile-visit {
+    margin-top: 0.5rem;
+    text-align: center;
+  }
+
+  /* ================= RESPONSIVE ================= */
+
+  @media (max-width: 1100px) {
+    &__links {
+      display: none;
+    }
+
+    &__mobile-wrap {
+      display: block;
+    }
+  }
+
+  @media (max-width: 640px) {
+    &__wrap {
+      padding: 0 1rem;
+    }
+
+    &__panel {
+      height: 78px;
+    }
+
+    &__brand-name {
+      font-size: 0.92rem;
+    }
+
+    &__brand-subtitle {
+      font-size: 0.75rem;
+    }
+
+    &__profile {
+      width: 42px;
+      height: 42px;
+    }
+
+    &__mobile {
+      width: 260px;
+    }
+  }
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

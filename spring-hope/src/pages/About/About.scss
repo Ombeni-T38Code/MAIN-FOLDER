@@ -1,0 +1,39 @@
+﻿@import '../../styles/variables';
+
+.subpage-view {
+  min-height: 100vh;
+  padding-bottom: 5rem;
+
+  .header-banner {
+    background: linear-gradient(180deg, rgba(60, 168, 78, 0.1) 0%, transparent 100%);
+    padding: 6rem 1.5rem 4rem 1.5rem;
+    text-align: center;
+    border-bottom: 1px solid $border-light;
+
+    h1 { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1rem; @media (min-width: 768px) { font-size: 3.75rem; } }
+    p { color: $text-light-gray; max-width: 36rem; margin: 0 auto; font-size: 1.1rem; font-weight: 300; line-height: 1.6; }
+  }
+
+  .grid-container {
+    max-width: 72rem;
+    margin: 4rem auto 0 auto;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+
+    @media (min-width: 768px) { grid-template-columns: repeat(3, 1fr); }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid $border-light;
+      padding: 2.5rem 2rem;
+      border-radius: 0.5rem;
+      transition: all 0.25s ease;
+
+      &:hover { transform: translateY(-5px); border-color: rgba($color-primary, 0.4); }
+      h3 { color: $color-primary; font-size: 1.35rem; margin-bottom: 1rem; font-weight: 700; }
+      p { color: $text-light-gray; line-height: 1.6; font-size: 0.95rem; font-weight: 300; }
+    }
+  }
+}

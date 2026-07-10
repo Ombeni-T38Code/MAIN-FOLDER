@@ -1,0 +1,180 @@
+$primary-gold: var(--highlight);
+$accent-yellow: var(--highlight);
+$text-dark: var(--ink);
+$text-muted: var(--muted);
+$dark-card-bg: var(--ink);
+$stat-card-bg: color-mix(in srgb, var(--panel) 8%, transparent);
+
+.home-giving {
+  padding: 120px 20px;
+  background:
+    linear-gradient(150deg, color-mix(in srgb, var(--accent) 10%, transparent) 0%, transparent 42%),
+    linear-gradient(180deg, var(--panel) 0%, var(--bg) 100%);
+  font-family: var(--font-body);
+
+  .hg-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  // Left Content
+  .hg-content {
+    .hg-label {
+      color: $primary-gold;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 2px;
+      display: block;
+      margin-bottom: 15px;
+    }
+
+    .hg-title {
+      font-family: var(--font-heading);
+      font-size: 48px;
+      line-height: 1.1;
+      color: $text-dark;
+      margin-bottom: 30px;
+
+      .hg-italic {
+        font-style: italic;
+        color: $primary-gold;
+      }
+    }
+
+    .hg-description {
+      font-size: 16px;
+      line-height: 1.6;
+      color: $text-muted;
+      margin-bottom: 20px;
+    }
+
+    .hg-tax-note {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+
+    .hg-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 50px 0;
+
+      li {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 15px;
+        font-weight: 600;
+        color: var(--ink);
+        font-size: 15px;
+
+        .hg-icon-box {
+          width: 32px;
+          height: 32px;
+          background-color: color-mix(in srgb, var(--highlight) 14%, var(--panel));
+          color: $primary-gold;
+          border-radius: 8px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+      }
+    }
+
+    .hg-actions {
+      display: flex;
+      gap: 20px;
+
+      button {
+        padding: 15px 35px;
+        border-radius: 50px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 15px;
+      }
+
+      .btn-primary {
+        background-color: var(--accent);
+        color: white;
+        border: none;
+        &:hover { background-color: var(--accent-dark); }
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: var(--accent);
+        border: 1px solid var(--accent);
+        &:hover { background: color-mix(in srgb, var(--accent) 10%, var(--panel)); }
+      }
+    }
+  }
+
+  // Right Dashboard
+  .hg-dashboard {
+    background-color: $dark-card-bg;
+    padding: 60px;
+    border-radius: 40px;
+    color: white;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+
+    .hg-dash-label {
+      color: $accent-yellow;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+    }
+
+    .hg-dash-title {
+      font-family: var(--font-heading);
+      font-size: 32px;
+      margin: 15px 0 40px;
+    }
+
+    .hg-stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+
+      .hg-stat-card {
+        background: $stat-card-bg;
+        padding: 30px 20px;
+        border-radius: 20px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        .hg-stat-value {
+          font-family: var(--font-heading);
+          font-size: 28px;
+          font-weight: 700;
+        }
+
+        .hg-stat-label {
+          font-size: 13px;
+          color: color-mix(in srgb, var(--panel) 58%, var(--muted));
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .home-giving .hg-container {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-giving .hg-content .hg-title { font-size: 36px; }
+  .home-giving .hg-dashboard { padding: 40px 20px; }
+  .home-giving .hg-content .hg-actions { flex-direction: column; }
+}

@@ -1,0 +1,116 @@
+$primary-orange: var(--accent);
+$primary-gold: var(--highlight);
+$text-white: var(--panel);
+$serif-font: var(--font-heading);
+$sans-font: var(--font-body);
+
+.home-testimonials {
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--highlight) 20%, transparent) 0%, transparent 45%),
+    linear-gradient(180deg, var(--accent) 0%, var(--accent-dark) 100%);
+  padding: 100px 20px;
+  font-family: $sans-font;
+  color: $text-white;
+
+  .ht-header {
+    text-align: center;
+    margin-bottom: 60px;
+
+    .ht-label {
+      color: $primary-gold;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 2px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .ht-title {
+      font-family: $serif-font;
+      font-size: 48px;
+      margin: 0;
+    }
+  }
+
+  .ht-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+  }
+
+  .ht-card {
+    background-color: rgba(255, 255, 255, 0.1); // Translucent effect
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 24px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: translateY(-10px);
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .ht-quote-icon {
+      color: rgba(255, 255, 255, 0.4);
+      margin-bottom: 25px;
+      // Mirror the icon to look like starting quotes
+      transform: scaleX(-1); 
+    }
+
+    .ht-text {
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 30px;
+      flex-grow: 1;
+      font-weight: 500;
+    }
+
+    .ht-author {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+
+      .ht-avatar {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 2px solid rgba(255, 255, 255, 0.5);
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+
+      .ht-author-info {
+        .ht-name {
+          margin: 0;
+          font-size: 15px;
+          font-weight: 700;
+        }
+
+        .ht-since {
+          font-size: 12px;
+          opacity: 0.7;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .ht-title {
+    font-size: 36px;
+  }
+  
+  .ht-card {
+    padding: 30px;
+  }
+}

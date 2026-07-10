@@ -1,0 +1,260 @@
+/* =========================
+   BASE HEADER
+========================= */
+
+.app-header-container {
+  width: 100%;
+  position: fixed; /* keep navbar fixed at the top of the viewport */
+  left: 0;
+  top: 0;
+  z-index: 1100;
+  background: #0b1a12;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 6px 18px rgba(2,6,23,0.45);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.logo-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.brand-logo-svg {
+  width: 52px;
+  height: 52px;
+}
+
+.logo-text h1 {
+  font-size: 18px;
+  color: #ffffff;
+  margin: 0;
+  font-weight: 700;
+}
+
+.logo-text p {
+  font-size: 12px;
+  margin: 0;
+  color: #9ca3af;
+}
+
+/* =========================
+   DESKTOP NAV
+========================= */
+
+.desktop-nav {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.nav-wrapper-item {
+  position: relative;
+}
+
+.nav-item {
+  color: #e5e7eb;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 10px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s ease;
+}
+
+.nav-item:hover {
+  color: #4ade80;
+}
+
+.arrow-down {
+  font-size: 10px;
+  opacity: 0.8;
+}
+
+/* =========================
+   DESKTOP DROPDOWN
+========================= */
+
+.dropdown-menu {
+  position: absolute;
+  top: 42px;
+  left: 0;
+  background: #111827;
+  min-width: 200px;
+  border-radius: 10px;
+  padding: 10px 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: 0.2s ease;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 10px 14px;
+  color: #d1d5db;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.dropdown-menu a:hover {
+  background: rgba(74, 222, 128, 0.1);
+  color: #4ade80;
+}
+
+/* hover behavior */
+.nav-wrapper-item:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* =========================
+   CTA BUTTON
+========================= */
+
+.btn-donate {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+  padding: 10px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: transform 0.2s ease;
+}
+
+.btn-donate:hover {
+  transform: translateY(-1px);
+}
+
+.icon-svg {
+  width: 16px;
+  height: 16px;
+  fill: white;
+}
+
+/* =========================
+   MOBILE BUTTON
+========================= */
+
+.mobile-trigger {
+  display: none;
+  font-size: 22px;
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* =========================
+   MOBILE MENU
+========================= */
+
+.mobile-dropdown {
+  background: #0f172a;
+  padding: 14px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  animation: slideDown 0.25s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobile-section {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 10px 0;
+}
+
+.mobile-main-row {
+  display: flex;
+  justify-content: space-between;
+  color: #e5e7eb;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 8px 0;
+}
+
+.mobile-sub-links {
+  display: flex;
+  flex-direction: column;
+  padding-left: 10px;
+  margin-top: 6px;
+}
+
+.mobile-sub-links a {
+  color: #9ca3af;
+  text-decoration: none;
+  padding: 6px 0;
+  font-size: 13px;
+}
+
+.mobile-sub-links a:hover {
+  color: #4ade80;
+}
+
+.mobile-dropdown > a {
+  display: block;
+  padding: 10px 0;
+  color: #e5e7eb;
+  text-decoration: none;
+}
+
+.mobile-donate-btn {
+  display: block;
+  margin-top: 12px;
+  text-align: center;
+  background: #22c55e;
+  color: #fff;
+  padding: 10px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+  .desktop-nav,
+  .hidden-mobile {
+    display: none;
+  }
+
+  .mobile-trigger {
+    display: block;
+  }
+}
+
+/* ensure page content is pushed below the fixed header */
+main,
+.main-content {
+  padding-top: 72px; /* matches header height + spacing */
+}

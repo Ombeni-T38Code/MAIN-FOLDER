@@ -1,0 +1,199 @@
+$primary-gold: var(--highlight);
+$accent-orange: var(--accent);
+$text-light: var(--panel);
+$text-muted: var(--muted);
+$dark-bg: var(--ink);
+$card-bg: color-mix(in srgb, var(--panel) 8%, transparent);
+
+.home-recent-sermons {
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, transparent) 0%, transparent 42%),
+    linear-gradient(180deg, $dark-bg 0%, color-mix(in srgb, var(--ink) 88%, black) 100%);
+  padding: 100px 20px;
+  color: $text-light;
+  font-family: var(--font-body);
+
+  .hrs-header {
+    max-width: 1200px;
+    margin: 0 auto 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+
+    .hrs-label {
+      color: $primary-gold;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    .hrs-main-title {
+      font-family: var(--font-heading);
+      font-size: 42px;
+      margin: 10px 0 0;
+    }
+
+    .hrs-full-library {
+      color: $primary-gold;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  }
+
+  .hrs-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.8fr 1fr;
+    gap: 30px;
+  }
+
+  // Featured Component
+  .hrs-featured-inner {
+    position: relative;
+    height: 450px;
+    border-radius: 20px;
+    overflow: hidden;
+
+    .hrs-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hrs-featured-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 40px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.9));
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+
+      .hrs-series-tag {
+        color: $primary-gold;
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        margin-bottom: 10px;
+      }
+
+      .hrs-featured-title {
+      font-family: var(--font-heading);
+        font-size: 32px;
+        margin: 0 0 15px 0;
+      }
+
+      .hrs-meta {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 14px;
+        color: color-mix(in srgb, var(--panel) 84%, var(--muted));
+        margin-bottom: 25px;
+
+        .hrs-meta-item { display: flex; align-items: center; gap: 6px; }
+        .hrs-divider { opacity: 0.5; }
+      }
+
+      .hrs-watch-btn {
+        background-color: $accent-orange;
+        color: white;
+        border: none;
+        padding: 12px 28px;
+        border-radius: 50px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        transition: transform 0.2s;
+
+        &:hover { transform: scale(1.05); }
+      }
+    }
+  }
+
+  // Sidebar Component
+  .hrs-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    .hrs-sidebar-card {
+      background: $card-bg;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 15px;
+      padding: 15px;
+      display: flex;
+      gap: 20px;
+      transition: background 0.3s;
+      cursor: pointer;
+
+      &:hover { background: rgba(255,255,255,0.08); }
+
+      .hrs-side-img {
+        position: relative;
+        width: 100px;
+        height: 100px;
+        border-radius: 10px;
+        overflow: hidden;
+        flex-shrink: 0;
+
+        img { width: 100%; height: 100%; object-fit: cover; }
+        .hrs-play-circle {
+          position: absolute;
+          inset: 0;
+          margin: auto;
+          width: 24px;
+          height: 24px;
+          background: rgba(255,255,255,0.9);
+          color: var(--ink);
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+      }
+
+      .hrs-side-content {
+        .hrs-side-series { color: $primary-gold; font-size: 11px; font-weight: 700; }
+        .hrs-side-title { margin: 5px 0; font-size: 16px; color: $text-light; }
+        .hrs-side-meta { font-size: 12px; color: $text-muted; }
+      }
+    }
+
+    .hrs-browse-all {
+      margin-top: 10px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+      color: $text-muted;
+      text-decoration: none;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.3s;
+
+      &:hover {
+        border-color: $primary-gold;
+        color: $text-light;
+      }
+    }
+  }
+}
+
+@media (max-width: 992px) {
+  .hrs-grid { grid-template-columns: 1fr; }
+  .hrs-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+}

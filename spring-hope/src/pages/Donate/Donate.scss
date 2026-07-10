@@ -1,0 +1,57 @@
+﻿@import '../../styles/variables';
+
+.donation-view {
+  min-height: calc(100vh - 88px);
+  padding: 6rem 1.5rem;
+
+  .donate-box {
+    max-width: 28rem;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid $border-light;
+    border-radius: 0.75rem;
+    text-align: center;
+
+    h2 { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; }
+    p { color: $text-light-gray; font-size: 0.95rem; margin-bottom: 2rem; font-weight: 300; }
+
+    .tier-layout {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+
+      button {
+        padding: 1rem;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid transparent;
+        color: white;
+        font-weight: 700;
+        font-size: 1.1rem;
+        border-radius: 0.375rem;
+        transition: all 0.2s ease;
+
+        &:hover, &.selected {
+          border-color: $color-primary;
+          background: rgba($color-primary, 0.1);
+          color: lighten($color-primary, 15%);
+        }
+      }
+    }
+
+    .btn-checkout {
+      width: 100%;
+      padding: 1.1rem;
+      background-color: $color-primary;
+      color: white;
+      font-weight: 700;
+      font-size: 16px;
+      border: none;
+      border-radius: 0.375rem;
+      transition: background-color 0.2s ease;
+
+      &:hover { background-color: $color-primary-hover; }
+    }
+  }
+}
